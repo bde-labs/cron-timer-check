@@ -1,0 +1,6 @@
+[Unit]
+Description=Synthetic timer with no service
+
+[Timer]
+OnCalendar=Fri *-*-01,15 04:00
+OnCalendar=*-*-* 02:30:00
