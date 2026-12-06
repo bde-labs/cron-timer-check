@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Offline check for cron-timer-check: unit tests, then the CLI on the committed sample files.
+set -u
+cd "$(dirname "$0")" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+fail=0
+python3 -B -m unittest discover -s tests -t . || fail=1
+run() { python3 -B -m cron_timer_check --tz America/Chicago --year 2026 "$@" >/dev/null 2>&1; }
+run samples/clean.cron samples/clean.timer samples/clean.service || { echo "expected exit 0 for the clean samples"; fail=1; }
+run samples/broken.cron samples/orphan.timer samples/broken.service; [ $? -eq 1 ] || { echo "expected exit 1 for the broken samples"; fail=1; }
+run --tz Mars/Olympus samples/clean.cron; [ $? -eq 2 ] || { echo "expected exit 2 for an unknown time zone"; fail=1; }
+if [ $fail -eq 0 ]; then echo "check: ok"; else echo "check: FAILED"; fail=1; fi
+exit $fail

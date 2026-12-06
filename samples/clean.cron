@@ -1,0 +1,5 @@
+# Synthetic crontab for a made-up reporting host.
+CRON_TZ=America/Chicago
+15 6 * * 1-5 /opt/acme/bin/refresh-report --quiet
+0 */6 * * * /opt/acme/bin/rotate-logs
+30 3 1 * * /opt/acme/bin/month-end
