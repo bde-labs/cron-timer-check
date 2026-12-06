@@ -1,0 +1,12 @@
+# Synthetic crontab with one of each documented surprise.
+CRON_TZ=America/Chicago
+30 4 1,15 * 5 /opt/acme/bin/report
+0 0 */2 * sun /opt/acme/bin/sweep
+*/35 * * * * /opt/acme/bin/poll
+61 * * * * /opt/acme/bin/never
+15 5 * * * /opt/acme/bin/stamp > /var/log/acme/stamp-$(date +%Y).log
+15 5 * * * /opt/acme/bin/stamp > /var/log/acme/stamp-$(date +\%Y).log
+30 2 * * * /opt/acme/bin/nightly
+30 1 * * * /opt/acme/bin/again
+5-1 * * * * /opt/acme/bin/backwards
+45 23 * * * /opt/acme/bin/last-line

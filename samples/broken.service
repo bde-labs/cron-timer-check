@@ -1,0 +1,11 @@
+[Unit]
+Description=Synthetic service with documented pitfalls
+
+[Service]
+DynamicUser=yes
+EnvironmentFile=$HOME/acme.env
+EnvironmentFile=-/etc/acme/optional.env
+ExecStartPre=/opt/acme/bin/prepare +%F
+ExecStart=/opt/acme/bin/dump +%Y-%m-%d > /tmp/acme.out
+ExecStart=bin/relative-tool
+ExecStart=/opt/acme/bin/write /var/lib/other/state.db
