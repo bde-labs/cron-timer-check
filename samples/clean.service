@@ -1,0 +1,9 @@
+[Unit]
+Description=Synthetic report job
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=acme-report
+EnvironmentFile=/etc/acme/report.env
+ExecStart=/opt/acme/bin/report --out /var/lib/acme-report/out.txt
